@@ -7,10 +7,18 @@ import Link from "next/link";
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(target) &&
+        buttonRef.current &&
+        !buttonRef.current.contains(target)
+      ) {
         setMenuOpen(false);
       }
     }
@@ -37,6 +45,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Button */}
       <button
+        ref={buttonRef}
         type="button"
         aria-label="Menu"
         aria-expanded={menuOpen}
@@ -65,13 +74,19 @@ export default function Navbar() {
         ref={menuRef}
         id="navbar-menu"
         className={`
-          flex items-center gap-8
-          max-md:absolute max-md:left-4 max-md:right-4 max-md:top-[66px]
-          max-md:z-20 max-md:flex-col max-md:items-stretch max-md:gap-1
-          max-md:rounded-[18px] max-md:bg-white max-md:p-3
-          max-md:shadow-[0_16px_40px_rgba(0,0,0,0.2)]
-          ${menuOpen ? "max-md:flex" : "max-md:hidden"}
-        `}
+  flex items-center gap-8
+  max-md:absolute max-md:left-4 max-md:right-4 max-md:top-[66px]
+  max-md:z-20 max-md:flex-col max-md:items-stretch max-md:gap-1
+  max-md:rounded-[18px] max-md:bg-white max-md:p-3
+  max-md:shadow-[0_16px_40px_rgba(0,0,0,0.2)]
+  max-md:transition-[opacity,transform,visibility]
+  max-md:duration-150 max-md:ease-out
+  ${
+    menuOpen
+      ? "max-md:visible max-md:translate-y-0 max-md:opacity-100"
+      : "max-md:invisible max-md:opacity-0"
+  }
+`}
       >
         <Link
           href="#features"
