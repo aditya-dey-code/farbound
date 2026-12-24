@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #17201d;
+  --primary: #0f5c4c;
+  --secondary: #f4c9a8;
+  --muted: #5b6661;
+  --border: #e4eae7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-plus-jakarta);
+}

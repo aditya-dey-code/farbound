@@ -1,7 +1,9 @@
+import Navbar from "@/components/Navbar";
+
 export default function LandingPage() {
   return (
     <main>
-      <h1>Farbound</h1>
+      <Navbar />
     </main>
   );
 }

@@ -1,0 +1,110 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  return (
+    <nav className="sticky top-0 z-30 mx-auto flex h-20 max-w-[1200px] items-center gap-6 bg-white px-6 max-md:px-4">
+      {/* Logo */}
+      <Link
+        href="/"
+        aria-label="Farbound"
+        className="mr-auto flex shrink-0 items-center gap-2.5 text-[21px] font-bold tracking-[-0.025em] text-primary"
+      >
+        <Image src="/farbound-logo-no-text.svg" alt="" width={28} height={28} />
+
+        <span>Farbound</span>
+      </Link>
+
+      {/* Mobile Menu Button */}
+      <button
+        type="button"
+        aria-label="Menu"
+        aria-expanded={menuOpen}
+        aria-controls="navbar-menu"
+        onClick={() => setMenuOpen(!menuOpen)}
+        className="cursor-pointer hidden rounded-lg p-2 text-foreground max-md:flex"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 6h16M3 11h16M3 16h16"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </button>
+
+      {/* Navigation Links */}
+      <div
+        ref={menuRef}
+        id="navbar-menu"
+        className={`
+          flex items-center gap-8
+          max-md:absolute max-md:left-4 max-md:right-4 max-md:top-[66px]
+          max-md:z-20 max-md:flex-col max-md:items-stretch max-md:gap-1
+          max-md:rounded-[18px] max-md:bg-white max-md:p-3
+          max-md:shadow-[0_16px_40px_rgba(0,0,0,0.2)]
+          ${menuOpen ? "max-md:flex" : "max-md:hidden"}
+        `}
+      >
+        <Link
+          href="#features"
+          onClick={() => setMenuOpen(false)}
+          className="text-sm font-normal text-foreground hover:text-primary max-md:p-2"
+        >
+          Features
+        </Link>
+
+        <Link
+          href="#how"
+          onClick={() => setMenuOpen(false)}
+          className="text-sm font-normal text-foreground hover:text-primary max-md:p-2"
+        >
+          How It Works
+        </Link>
+
+        <Link
+          href="/login"
+          onClick={() => setMenuOpen(false)}
+          className="rounded-full border-[1.5px] border-primary px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-[#eef4f2] max-md:mt-2 max-md:flex max-md:min-h-11 max-md:w-full max-md:items-center max-md:justify-center md:ml-[-8px]"
+        >
+          Log In
+        </Link>
+
+        <Link
+          href="/signup"
+          onClick={() => setMenuOpen(false)}
+          className="max-md:mt-2 rounded-full border-[1.5px] border-primary bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#177060] max-md:flex max-md:min-h-11 max-md:w-full max-md:items-center max-md:justify-center md:ml-[-22px]"
+        >
+          Sign Up
+        </Link>
+      </div>
+    </nav>
+  );
+}
