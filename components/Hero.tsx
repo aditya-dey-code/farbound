@@ -6,9 +6,14 @@ import heroImage from "@/assets/farbound-hero.svg";
 export default function Hero() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 max-[800px]:px-4">
-      <section className="relative h-[620px] overflow-hidden rounded-[28px] text-white shadow-[0_10px_28px_rgba(15,40,32,0.12)] max-[800px]:h-[540px]">
+      <section className="group relative h-[620px] overflow-hidden rounded-[28px] text-white shadow-[0_10px_28px_rgba(15,40,32,0.12)] max-[800px]:h-[540px]">
         {/* Background Illustration */}
-        <Image src={heroImage} alt="" fill className="object-cover" />
+        <Image
+          src={heroImage}
+          alt=""
+          fill
+          className="object-cover transition-transform duration-[1200ms] ease-in-out group-hover:scale-[1.03]"
+        />
 
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.4),rgba(0,0,0,0.125)_50%,rgba(0,0,0,0.6))]" />
