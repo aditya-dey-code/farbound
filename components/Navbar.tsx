@@ -156,21 +156,21 @@ export default function Navbar() {
   }
 `}
         >
-          <Link
+          <a
             href="#features"
             onClick={() => setMenuOpen(false)}
             className="text-sm font-normal text-foreground hover:text-primary max-md:p-2"
           >
             Features
-          </Link>
+          </a>
 
-          <Link
+          <a
             href="#how"
             onClick={() => setMenuOpen(false)}
             className="text-sm font-normal text-foreground hover:text-primary max-md:p-2"
           >
             How It Works
-          </Link>
+          </a>
 
           <Link
             href="/login"

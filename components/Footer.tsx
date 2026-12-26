@@ -41,19 +41,19 @@ export default function Footer() {
               My Trips
             </Link>
 
-            <Link
+            <a
               href="#features"
               className="block py-[3px] text-muted transition-colors hover:text-primary"
             >
               Features
-            </Link>
+            </a>
 
-            <Link
+            <a
               href="#how"
               className="block py-[3px] text-muted transition-colors hover:text-primary"
             >
               How It Works
-            </Link>
+            </a>
           </div>
 
           {/* Contact */}
