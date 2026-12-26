@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import { useState } from "react";
-import { signUp } from "@/lib/supabase/auth";
+import { signUp, signInWithGoogle } from "@/lib/supabase/auth";
 
 import googleLogo from "@/assets/google-logo.svg";
 
@@ -57,6 +57,19 @@ export default function SignUpPage() {
     }
   }
 
+  async function handleGoogleSignUp() {
+    try {
+      setError("");
+      await signInWithGoogle();
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to sign up with Google. Please try again.",
+      );
+    }
+  }
+
   return (
     <>
       <Navbar showNavigation={false} />
@@ -106,6 +119,7 @@ export default function SignUpPage() {
           </p>
 
           <button
+            onClick={handleGoogleSignUp}
             type="button"
             className="
   flex cursor-pointer items-center justify-center gap-[10px]
