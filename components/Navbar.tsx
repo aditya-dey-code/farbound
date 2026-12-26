@@ -32,12 +32,26 @@ export default function Navbar() {
     };
   }, []);
 
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     setIsScrolled(window.scrollY > 0);
+  //   };
+
+  //   window.addEventListener("scroll", handleScroll);
+
+  //   return () => {
+  //     window.removeEventListener("scroll", handleScroll);
+  //   };
+  // }, []);
+
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
+      setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -54,7 +68,7 @@ export default function Navbar() {
         className={`sticky top-0 z-30 mx-auto flex h-20 max-w-[1200px] items-center gap-6 bg-white px-6 max-md:px-4`}
       >
         {/* Logo */}
-        <Link
+        {/* <Link
           href="/"
           aria-label="Farbound"
           className="mr-auto flex shrink-0 items-center gap-2.5 text-[21px] font-bold tracking-[-0.025em] text-primary"
@@ -67,6 +81,34 @@ export default function Navbar() {
           />
 
           <span>Farbound</span>
+        </Link> */}
+
+        <Link
+          href="/"
+          aria-label="Farbound"
+          className="mr-auto flex shrink-0 items-center text-[21px] font-bold tracking-[-0.025em] text-primary"
+        >
+          <Image
+            src="/farbound-logo-no-text.svg"
+            alt=""
+            width={28}
+            height={28}
+          />
+
+          <span
+            style={{
+              maxWidth: isScrolled ? "0px" : "160px",
+              marginLeft: isScrolled ? "0px" : "10px",
+              paddingRight: isScrolled ? "0px" : "2px",
+              opacity: isScrolled ? 0 : 1,
+              transform: isScrolled ? "translateX(-12px)" : "translateX(0)",
+              transition:
+                "max-width 500ms cubic-bezier(0.4, 0, 0.2, 1), margin-left 500ms cubic-bezier(0.4, 0, 0.2, 1), padding-right 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 350ms cubic-bezier(0.4, 0, 0.2, 1), transform 500ms cubic-bezier(0.4, 0, 0.2, 1)",
+            }}
+            className="inline-block overflow-hidden whitespace-nowrap"
+          >
+            Farbound
+          </span>
         </Link>
 
         {/* Mobile Menu Button */}
