@@ -50,11 +50,14 @@ export default function SignUpPage() {
               placeholder="Your full name"
               required
               className="
-                w-full rounded-[14px] border border-[#cfded8]
-                bg-white px-4 py-[11px] text-[#17201d]
-                [font:inherit]
-                focus:outline-2 focus:outline-offset-1 focus:outline-primary
-              "
+  w-full rounded-[14px] border border-[#cfded8]
+  bg-white px-4 py-[11px] text-[#17201d]
+  [font:inherit]
+  transition-all duration-200 ease-out
+  focus:border-primary
+  focus:outline-none
+  focus:ring-2 focus:ring-primary/15 focus:ring-offset-1
+"
             />
           </label>
 
@@ -67,11 +70,14 @@ export default function SignUpPage() {
               placeholder="you@example.com"
               required
               className="
-                w-full rounded-[14px] border border-[#cfded8]
-                bg-white px-4 py-[11px] text-[#17201d]
-                [font:inherit]
-                focus:outline-2 focus:outline-offset-1 focus:outline-primary
-              "
+  w-full rounded-[14px] border border-[#cfded8]
+  bg-white px-4 py-[11px] text-[#17201d]
+  [font:inherit]
+  transition-all duration-200 ease-out
+  focus:border-primary
+  focus:outline-none
+  focus:ring-2 focus:ring-primary/15 focus:ring-offset-1
+"
             />
           </label>
 
@@ -85,11 +91,14 @@ export default function SignUpPage() {
               placeholder="At least 8 characters"
               required
               className="
-                w-full rounded-[14px] border border-[#cfded8]
-                bg-white px-4 py-[11px] text-[#17201d]
-                [font:inherit]
-                focus:outline-2 focus:outline-offset-1 focus:outline-primary
-              "
+  w-full rounded-[14px] border border-[#cfded8]
+  bg-white px-4 py-[11px] text-[#17201d]
+  [font:inherit]
+  transition-all duration-200 ease-out
+  focus:border-primary
+  focus:outline-none
+  focus:ring-2 focus:ring-primary/15 focus:ring-offset-1
+"
             />
           </label>
 
