@@ -88,7 +88,10 @@ export default function HowItWorks() {
                 {step.number}
               </small>
 
-              <h3 className="my-2 text-[30px] font-bold leading-[1.12] tracking-[-0.025em]">
+              {/* <h3 className="my-2 text-[30px] font-bold leading-[1.12] tracking-[-0.025em]">
+                {step.title}
+              </h3> */}
+              <h3 className="my-2 text-[30px] font-bold leading-[1.12] tracking-[-0.025em] max-[800px]:text-[25px]">
                 {step.title}
               </h3>
 
