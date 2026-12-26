@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import { useRouter } from "next/navigation";
 
-import { logIn } from "@/lib/supabase/auth";
+import { logIn, signInWithGoogle } from "@/lib/supabase/auth";
 
 import googleLogo from "@/assets/google-logo.svg";
 import { useState } from "react";
@@ -41,6 +41,21 @@ export default function LoginPage() {
       );
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleGoogleLogin() {
+    setError("");
+    setMessage("");
+
+    try {
+      await signInWithGoogle();
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to log in with Google. Please try again.",
+      );
     }
   }
 
@@ -95,6 +110,7 @@ export default function LoginPage() {
           </p>
 
           <button
+            onClick={handleGoogleLogin}
             type="button"
             className="
               flex w-full cursor-pointer items-center justify-center gap-[10px]
