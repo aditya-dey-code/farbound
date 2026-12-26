@@ -41,3 +41,18 @@ export async function signInWithGoogle() {
 }
 
 
+
+export async function logIn(email: string, password: string) {
+  const supabase = createClient();
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
