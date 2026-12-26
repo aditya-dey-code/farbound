@@ -1,10 +1,62 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { useState } from "react";
+import { signUp } from "@/lib/supabase/auth";
 
 import googleLogo from "@/assets/google-logo.svg";
 
 export default function SignUpPage() {
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  function getSignUpErrorMessage(error: Error) {
+    const message = error.message.toLowerCase();
+
+    if (message.includes("password")) {
+      return "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.";
+    }
+
+    if (message.includes("already registered")) {
+      return "An account with this email already exists. Please log in instead.";
+    }
+
+    if (message.includes("email")) {
+      return "Please enter a valid email address.";
+    }
+
+    return "Something went wrong. Please try again.";
+  }
+
+  async function handleSignUp(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    setLoading(true);
+    setError("");
+    setMessage("");
+
+    try {
+      await signUp(fullName, email, password);
+
+      setMessage("Check your email to confirm your account!");
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? getSignUpErrorMessage(error)
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <>
       <Navbar showNavigation={false} />
@@ -16,7 +68,35 @@ export default function SignUpPage() {
           max-[800px]:px-4
         "
       >
-        <form className="mx-auto grid w-full max-w-[400px] gap-[14px] text-center">
+        {error && (
+          <div
+            role="alert"
+            className="
+      w-full rounded-[12px] border border-red-200
+      bg-red-50 px-4 py-3
+      text-left text-sm text-red-600
+    "
+          >
+            {error}
+          </div>
+        )}
+        {message && (
+          <div
+            role="status"
+            className="
+      w-full rounded-[12px] border border-green-200
+      bg-green-50 px-4 py-3
+      text-left text-sm text-green-700
+      break-words
+    "
+          >
+            {message}
+          </div>
+        )}{" "}
+        <form
+          onSubmit={handleSignUp}
+          className="mx-auto grid w-full max-w-[400px] gap-[14px] text-center"
+        >
           <h2 className="whitespace-nowrap text-[clamp(24px,7.4vw,36px)] font-bold leading-[1.12] tracking-[-0.025em]">
             Create your account
           </h2>
@@ -44,6 +124,8 @@ export default function SignUpPage() {
           <label className="grid gap-1 text-left text-sm font-semibold">
             Name
             <input
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
               type="text"
               name="name"
               autoComplete="name"
@@ -64,6 +146,8 @@ export default function SignUpPage() {
           <label className="grid gap-1 text-left text-sm font-semibold">
             Email
             <input
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               type="email"
               name="email"
               autoComplete="email"
@@ -84,6 +168,8 @@ export default function SignUpPage() {
           <label className="grid gap-1 text-left text-sm font-semibold">
             Password
             <input
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               type="password"
               name="password"
               autoComplete="off"
@@ -102,7 +188,7 @@ export default function SignUpPage() {
             />
           </label>
 
-          <button
+          {/* <button
             type="submit"
             className="
   cursor-pointer rounded-full border-0 bg-primary
@@ -112,6 +198,18 @@ export default function SignUpPage() {
 "
           >
             Sign Up
+          </button> */}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-[22px] py-3 text-[15px] font-semibold text-white transition-all duration-300 ease-out hover:bg-[#177060] disabled:cursor-not-allowed disabled:opacity-70"
+          >
+            {loading && (
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+            )}
+
+            {loading ? "Creating account..." : "Sign Up"}
           </button>
 
           <p className="text-sm text-muted">

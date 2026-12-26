@@ -7,8 +7,6 @@
   --secondary: #f4c9a8;
   --muted: #5b6661;
   --border: #e4eae7;
-
-  scroll-behavior: smooth;
 }
 
 @theme inline {
