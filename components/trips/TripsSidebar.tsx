@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
+import Image from "next/image";
 
 type TripsSidebarProps = {
   collapsed: boolean;
@@ -174,22 +175,25 @@ export default function TripsSidebar({
             href="/"
             onClick={handleNavigate}
             aria-label="Farbound"
-            className="absolute left-[2px] flex h-full items-center gap-[10px] whitespace-nowrap"
+            className="absolute left-[8px] flex h-full items-center gap-[10px] whitespace-nowrap"
           >
-            <img
+            <Image
               src="/farbound-logo-no-text.svg"
               alt="Farbound"
+              width={28}
+              height={28}
+              priority
               className="h-[28px] w-[28px] shrink-0 object-contain"
             />
 
             <span
               className={`
-                block overflow-hidden whitespace-nowrap
-                text-[20px] font-bold tracking-[-0.7px]
-                text-[#0f5c4c]
-                ${textTransition}
-                ${textVisibility}
-              `}
+        block overflow-hidden whitespace-nowrap
+        text-[20px] font-bold tracking-[-0.7px]
+        text-[#0f5c4c]
+        ${textTransition}
+        ${textVisibility}
+      `}
             >
               Farbound
             </span>
